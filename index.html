@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikael Coursin, réalisateur et coloriste</title>
+<meta name="claude:search" content="Portfolio d'un réalisateur et coloriste vidéo. On fait défiler ses films en plein écran, on filtre les projets par format (film, format long, reels) et on ouvre chaque projet avec ses plans étalonnés. Fond noir, grandes images, typographie sobre façon générique de film.">
+<meta name="description" content="Mikael Coursin, réalisateur et coloriste basé à Dinard. Documentaires, films de sport et d'aventure, étalonnage sur DaVinci Resolve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f1e7dc;--dim:rgba(241,231,220,.55);--line:rgba(241,231,220,.3);--acc:#c8894a;--cocoa:#2e261f;--night:#04090c;--sans:"Inter Tight",system-ui,sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace;--pad:clamp(12px,1.6vw,24px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 var(--sans);letter-spacing:-.02em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mono{font:500 13px/1.45 var(--mono);text-transform:uppercase;letter-spacing:-.01em}
+.dim{color:var(--dim)}
+.br::before{content:"["}.br::after{content:"]"}
+a.br:hover,button.br:hover{color:var(--acc)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:18px var(--pad) 34px;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.35) 60%,rgba(0,0,0,0));pointer-events:none}
+header a,header button{pointer-events:auto}
+header{transition:background .3s}
+body.scr:not(.detail) header{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding-bottom:18px}
+header .logo{font-size:16px}
+header .mid{display:flex;gap:32px;justify-content:space-between;align-items:center}
+header .mid nav{display:flex;gap:28px}
+@media(max-width:700px){header{grid-template-columns:auto 1fr}header .mid{justify-content:flex-end}#clock{display:none}header .mid nav{gap:16px}}
+</style>
+<header>
+  <a class="logo" href="#accueil">“Mikael Coursin.”</a>
+  <div class="mid">
+    <span class="mono" id="clock">Dinard</span>
+    <nav class="mono">
+      <a class="br" href="#projets">projets</a>
+      <a class="br" href="#info">info</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ACCUEIL : un film par écran -->
+<style>
+.panel{position:relative;height:100svh;min-height:520px;overflow:hidden;display:block}
+.panel .bg{position:absolute;inset:0}
+.panel .bg img{transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.panel.in .bg img{transform:scale(1)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45))}
+.cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);display:grid;grid-template-columns:minmax(max-content,3fr) 1fr 1fr 1fr;gap:10px 28px;align-items:end}
+.cap h2{margin:0;font-weight:500;font-size:clamp(24px,2.6vw,38px);line-height:1.05;letter-spacing:-.04em;display:flex;gap:.35em;white-space:nowrap}
+.cap h2 i{font-style:normal;opacity:.9}
+.cap > *{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cap .two{display:flex;justify-content:space-between;gap:12px}
+.cap .r{text-align:right}
+.panel:hover .cap > *{border-color:var(--ink)}
+@media(max-width:900px){.cap{grid-template-columns:1fr 1fr 1fr;top:auto;bottom:28px;transform:none}.cap h2{grid-column:1/-1;white-space:normal;flex-wrap:wrap}}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.hero img{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity 2s ease,transform 9s cubic-bezier(.2,.7,.2,1)}
+.hero.in img{opacity:.95;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 30%,rgba(0,0,0,.2) 58%,rgba(0,0,0,.85))}
+.hero img{object-position:62% 40%}
+.hero .txt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:34px;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px}
+.hero h1{margin:0;font-weight:500;font-size:clamp(52px,9vw,148px);line-height:.9;letter-spacing:-.06em}
+.hero .side{display:grid;gap:22px;justify-items:start;max-width:46ch;justify-self:end}
+.hero .side p{margin:0}
+@media(max-width:760px){.hero .txt{grid-template-columns:1fr}.hero .side{justify-self:start}.hero img{object-position:40% 30%}}
+.sel{display:flex;justify-content:space-between;max-width:940px;margin:0 auto;padding:110px 0 0}
+@media(max-width:980px){.sel{margin:0 var(--pad)}}
+.intro{position:absolute;z-index:2;left:var(--pad);bottom:28px;max-width:560px}
+.scrollhint{position:absolute;z-index:2;right:var(--pad);bottom:28px}
+@media(max-width:760px){.intro,.scrollhint{display:none}}
+</style>
+<main id="accueil" class="view on">
+  <section class="hero" id="hero">
+    <img src="img/portrait.jpg" alt="Mikael Coursin de profil, en contre-jour">
+    <div class="txt">
+      <h1>Mikael<br>Coursin</h1>
+      <div class="side mono">
+        <p>Réalisateur et coloriste basé à Dinard. Documentaire, vlog, film de sport ou format court : je tourne, je monte, je fais le sound design et l'étalonnage. Je peux porter un projet de A à Z.</p>
+        <a class="br" href="#selection">voir les projets ↓</a>
+      </div>
+    </div>
+  </section>
+  <div class="sel mono" id="selection"><span>projets sélectionnés</span><a class="br dim" href="#projets">tous les projets</a></div>
+  <div class="wrap" style="padding-top:70px"><div id="panels"></div></div>
+</main>
+
+<!-- PROJETS -->
+<style>
+.wrap{padding:150px var(--pad) 80px}
+.ph{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:20px;margin-bottom:64px}
+.ph h1{margin:0;font-weight:500;font-size:clamp(36px,3.4vw,48px);line-height:1;letter-spacing:-.045em;position:relative;justify-self:start;grid-column:2;grid-row:1}
+.ph h1 sup{font:500 13px var(--mono);position:absolute;left:100%;top:-4px;margin-left:8px}
+.filters{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;gap:4px 12px}
+.filters button,.modes button{color:var(--dim)}
+.filters button[aria-pressed=true],.modes button[aria-pressed=true]{color:var(--ink)}
+.modes{grid-column:2;grid-row:1;justify-self:end;display:flex;gap:6px}
+@media(max-width:700px){.ph{grid-template-columns:1fr 1fr;margin-bottom:48px}.ph h1{grid-column:1/-1;grid-row:1;margin-bottom:24px}.filters{grid-column:1;grid-row:2}.modes{grid-row:2}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 6px;max-width:940px;margin:0 auto}
+.grid.reels{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.grid.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:block}
+.noimg{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#1c1712,#05090b);color:var(--dim);padding:20px;text-align:center}
+.card .im{position:relative;aspect-ratio:16/9.6;overflow:hidden;background:#111}
+.card.v .im{aspect-ratio:9/16}
+.card .im img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .im img{transform:scale(1.025)}
+.card .im i{position:absolute;width:12px;height:12px;border:0 solid #fff;opacity:0;transition:opacity .3s,inset .3s}
+.card .im i:nth-child(2){top:14px;left:14px;border-width:1px 0 0 1px}.card .im i:nth-child(3){top:14px;right:14px;border-width:1px 1px 0 0}
+.card .im i:nth-child(4){bottom:14px;left:14px;border-width:0 0 1px 1px}.card .im i:nth-child(5){bottom:14px;right:14px;border-width:0 1px 1px 0}
+.card .im b{position:absolute;right:28px;top:50%;font-weight:500;opacity:0;transition:opacity .3s}
+.card:hover .im i,.card:hover .im b{opacity:1}
+.card .im video,.dhero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.card .im video.on,.dhero video.on{opacity:1}
+.snd{position:absolute;z-index:2;right:34px;bottom:30px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s}
+.snd:hover{background:rgba(0,0,0,.7)}
+.snd svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.6}
+.snd .w{display:none}body.sound .snd .w{display:inline}body.sound .snd .x{display:none}
+.card .meta{display:grid;grid-template-columns:1fr 1fr auto;padding:12px 14px 0;gap:10px;font-size:11px}
+.list{border-top:1px solid var(--line);max-width:940px;margin:0 auto}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr .5fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center;transition:padding .4s}
+.row:hover{padding-left:12px}
+.row .t{font-size:clamp(20px,2vw,28px);letter-spacing:-.035em}
+@media(max-width:700px){.row{grid-template-columns:1fr auto}.row .hide{display:none}}
+.empty{padding:60px 0;border-top:1px solid var(--line)}
+</style>
+<section id="projets" class="view">
+  <div class="wrap">
+    <div class="ph">
+      <h1>Projets<sup id="count"></sup></h1>
+      <div class="filters mono" id="filters" role="group" aria-label="Filtrer par format"></div>
+      <div class="modes mono" role="group" aria-label="Affichage">
+        <button id="m-grid" aria-pressed="true">grille</button><span class="dim">|</span><button id="m-list" aria-pressed="false">liste</button>
+      </div>
+    </div>
+    <div id="works"></div>
+  </div>
+</section>
+
+<!-- PROJET DÉTAIL -->
+<style>
+.dhero{position:fixed;inset:0;overflow:hidden;background:#000}
+.dhero>figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease}
+.dhero>figure.on{opacity:1}
+.dhero>figure img{object-fit:var(--fit,contain);transform:scale(1.02);transition:transform 7s linear}
+.dhero>figure.on img{transform:scale(1)}
+.dhero video{object-fit:var(--fit,contain)!important}
+.dhero .fill{--fit:cover}
+.dhero video.fill,.dhero>figure img.fill{object-fit:cover!important}
+.dhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 75%,rgba(0,0,0,.3));pointer-events:none}
+.dhero .cap{transition:opacity .5s}
+.dbar{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.dbar .r{justify-self:end;display:flex;gap:18px}
+.dots{display:flex;gap:6px;margin-top:10px}
+.dots span{width:18px;height:1px;background:var(--line)}.dots span.on{background:#fff}
+.over{position:absolute;inset:0;z-index:4;background:rgba(0,0,0,.35);backdrop-filter:blur(28px) brightness(.7);-webkit-backdrop-filter:blur(28px) brightness(.7);opacity:0;pointer-events:none;transition:opacity .5s;overflow:auto}
+.over.on{opacity:1;pointer-events:auto}
+.dhero.ov .cap,.dhero.ov .dbar,.dhero.ov>.snd{opacity:0;pointer-events:none}
+.dbar{transition:opacity .4s}
+@media(max-width:900px){
+ .dhero{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:18px}
+ .dhero .cap{position:relative;z-index:2;left:auto;right:auto;top:auto!important;bottom:auto!important;transform:none!important;margin:0 var(--pad) 26px;grid-template-columns:1fr 1fr auto}
+ .dbar{position:relative;left:auto;right:auto;bottom:auto;margin:0 var(--pad);grid-template-columns:auto 1fr;row-gap:16px}
+ .dbar>div:nth-child(2){grid-column:1/-1;grid-row:1}
+ .dbar a,.dbar button{white-space:nowrap}
+}
+@media(max-width:520px){.dhero .cap > span:first-of-type{grid-column:1/-1}}
+.over .in{padding:150px var(--pad) 120px;min-height:100%;display:flex;flex-direction:column}
+.over .top{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:90px}
+.over h2{font-family:var(--sans);text-transform:none;margin:0;font-weight:500;font-size:clamp(36px,3.4vw,48px);line-height:1;letter-spacing:-.045em}
+.over .top p{margin:0;max-width:70ch}
+.ccols{display:grid;grid-template-columns:1fr 1fr 2fr;gap:30px 20px}
+.ccols h3{all:unset;display:block;margin-bottom:22px}
+.ccols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.cred{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+.over .up{position:sticky;top:58px;z-index:2;display:block;width:max-content;margin:-80px 0 50px;padding:10px 0}
+.lb .up{position:absolute;z-index:2;left:var(--pad);top:62px}
+.dhero>.home{position:absolute;z-index:3;left:var(--pad);top:62px;transition:opacity .4s}
+.dhero.ov>.home{opacity:0;pointer-events:none}
+.over .in{padding-top:130px}
+.over .back{margin:auto auto 0;padding-top:80px;text-decoration:underline;text-underline-offset:3px}
+.pgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lb{position:absolute;inset:0;z-index:6;background:#000;display:none}
+.lb.on{display:block}
+.lb figure{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:70px 80px}
+.lb img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.lb .nav{position:absolute;top:0;bottom:0;width:22%;display:flex;align-items:center;padding:0 var(--pad);cursor:pointer}
+.lb .nav.p{left:0}.lb .nav.n{right:0;justify-content:flex-end}
+.lb .nav span{opacity:.7;transition:opacity .2s}.lb .nav:hover span{opacity:1}
+.lb .bar{position:absolute;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between}
+@media(max-width:700px){.lb figure{padding:60px 0}}
+.pgal figure{margin:0;aspect-ratio:2.39/1;overflow:hidden;background:#111}
+.pgal button{display:block;width:100%;height:100%}
+@media(max-width:800px){.over .top,.ccols{grid-template-columns:1fr}.pgal{grid-template-columns:1fr 1fr}.cred{grid-template-columns:1fr 1fr}}
+</style>
+<article id="projet" class="view"></article>
+
+<!-- INFO -->
+<style>
+.ibg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.ibg{background:radial-gradient(120% 80% at 12% 0%,#5a412f 0%,rgba(90,65,47,0) 55%),radial-gradient(90% 70% at 100% 100%,#0b1a1f 0%,rgba(11,26,31,0) 60%),linear-gradient(180deg,var(--cocoa) 0%,#17130f 50%,var(--night) 100%)}
+.ibg img{display:none}
+.ibg::after{content:"";position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#info .iwrap{position:relative;z-index:1}
+body:has(#info.on) footer{position:relative;z-index:1;background:transparent;border-top-color:rgba(255,255,255,.18)}
+.ihero{position:relative;z-index:1;height:100svh;min-height:480px;overflow:hidden;background:#000}
+.ihero img{object-position:50% 50%}
+.ihero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.7))}
+.ihtxt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:30px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.ihtxt h1{margin:0;font-weight:500;font-size:clamp(52px,8vw,128px);line-height:.9;letter-spacing:-.06em}
+.iwrap{padding-top:110px;padding-bottom:110px}
+.ih{display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;margin-bottom:100px;align-items:start}
+.ih .big{color:#f6ede3;margin:0;font-size:clamp(28px,3vw,44px);line-height:1.08;letter-spacing:-.04em;max-width:16ch}
+.ih .txt p{margin:0 0 16px;max-width:64ch}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;padding-top:28px;border-top:1px solid var(--line)}
+.cols h3{all:unset;display:block;margin-bottom:22px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,1100px);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad)) 14px;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{margin:0;scroll-snap-align:start;aspect-ratio:16/9;overflow:hidden;background:#111}
+.strip figure img{opacity:.55;transition:opacity .6s}
+.strip figure.cur img{opacity:1}
+.scount{margin-bottom:110px}
+@media(max-width:700px){.strip{grid-auto-columns:86vw}}
+.shead{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+.shead .nav{display:flex;gap:14px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-bottom:110px}
+.steps div{padding:22px 20px 26px 0;border-right:1px solid rgba(255,255,255,.2)}
+.steps div+div{padding-left:20px}
+.steps div:last-child{border-right:0}
+.steps h4{color:var(--acc);font-family:var(--sans);text-transform:none;margin:0 0 12px;font-weight:500;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.035em}
+.steps p{margin:0;max-width:34ch}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;padding-top:110px}
+.cta h2{margin:0;background:linear-gradient(90deg,#f6ede3 30%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:500;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.055em}
+.cta .l{display:grid;gap:10px;justify-items:start;justify-self:end}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.steps div{border-right:0;min-height:0;padding-bottom:26px}.cta{grid-template-columns:1fr}.cta .l{justify-self:start}}
+
+@media(max-width:900px){.cols{grid-template-columns:1fr 1fr}.ih{grid-template-columns:1fr;margin-bottom:70px}}
+</style>
+<section id="info" class="view">
+  <div class="ibg" aria-hidden="true"><img src="img/regard.jpg" alt=""></div>
+  <div class="ihero">
+    <img src="img/regard.jpg" alt="Mikael Coursin, gros plan sur le regard">
+    <div class="ihtxt"><h1>Info</h1><span class="mono">Réalisateur &amp; coloriste · Dinard</span></div>
+  </div>
+  <div class="wrap iwrap">
+    <div class="ih">
+      <p class="big">Je raconte des histoires en images, du tournage jusqu'à la dernière image.</p>
+      <div class="txt mono">
+        <p>Je m'appelle Mikael Coursin. Je suis réalisateur et coloriste, basé à Dinard, en Bretagne.</p>
+        <p>Sur DaVinci Resolve, je construis chaque image : la lumière, et la couleur qui porte l'émotion d'une scène.</p>
+        <p>Je viens de YouTube. Je tourne, je monte, je fais le sound design : je peux porter un film de A à Z, ou rejoindre une équipe en place comme coloriste.</p>
+        <p>Disponible pour des collaborations courtes ou longues, en France et ailleurs.</p>
+      </div>
+    </div>
+    <div class="shead mono"><span>ma méthode</span><span class="dim">de l'idée à l'export</span></div>
+    <div class="steps mono">
+      <div><h4>Cadrage</h4><p>On échange sur ton projet, tes rushs et ton public. Je définis l'angle et la direction artistique avant de toucher à la timeline.</p></div>
+      <div><h4>Montage &amp; étalonnage</h4><p>Une première version complète : storytelling, sound design, musique et étalonnage sur DaVinci Resolve.</p></div>
+    </div>
+    <div class="cols mono">
+      <div><h3 class="dim">Spécialités</h3><ul>
+        <li>Réalisation</li><li>Étalonnage</li><li>Direction artistique</li><li>Documentaire</li>
+      </ul></div>
+      <div><h3 class="dim">Et aussi</h3><ul>
+        <li>Montage</li><li>Tournage</li><li>Sound design</li><li>Storytelling</li><li>Vlog</li><li>Formats courts (reels)</li>
+      </ul></div>
+      <div><h3 class="dim">Ils m'ont fait confiance</h3><ul>
+        <li>Jordan bde</li><li>Merrin Bellal</li><li>Team Tennis Physio</li><li>EMP Nutrition</li>
+      </ul></div>
+      <div><h3 class="dim">Outils</h3><ul>
+        <li>DaVinci Resolve</li><li>Premiere Pro</li>
+      </ul>
+      <h3 class="dim" style="margin-top:36px">Me contacter</h3><ul>
+        <li><a class="br" href="https://www.instagram.com/mikavisuals__/">instagram</a></li>
+        <li><a class="br" href="mailto:mikael.coursin@gmail.com">mikael.coursin@gmail.com</a></li>
+      </ul></div>
+    </div>
+    
+    <div class="cta">
+      <h2>Un film<br>en tête ?</h2>
+      <div class="l mono"><span class="dim">écris-moi, on en parle</span><a class="br" href="https://www.instagram.com/mikavisuals__/">instagram</a><a class="br" href="mailto:mikael.coursin@gmail.com">mikael.coursin@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<style>
+body.detail footer{display:none}
+footer{padding:120px var(--pad) 22px;border-top:1px solid rgba(255,255,255,.12)}
+footer .big{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:120px}
+footer .big h2{margin:0;font-weight:500;font-size:clamp(32px,3.2vw,46px);line-height:1.02;letter-spacing:-.045em}
+footer .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+footer .links ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px}
+footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){footer .big{grid-template-columns:1fr}footer .links{grid-template-columns:1fr 1fr}}
+</style>
+<footer>
+  <div class="big">
+    <h2>Réalisateur<br>&amp; coloriste</h2>
+    <div class="links mono">
+      <div><span class="dim">réseaux</span><ul><li><a class="br" href="https://www.instagram.com/mikavisuals__/">instagram</a></li><li><a class="br" href="https://www.youtube.com/@mikaelcoursin">youtube</a></li></ul></div>
+      <div><span class="dim">basé à</span><ul><li>Dinard, Bretagne</li><li>France et ailleurs</li></ul></div>
+    </div>
+  </div>
+  <div class="bot mono dim">
+    <span>©2026 Mikael Coursin</span>
+    <a class="br" href="#top" id="totop">haut de page</a>
+  </div>
+</footer>
+
+<script>
+{
+/* ====== PROJETS : ajoute une ligne ici pour chaque nouveau projet ======
+   extrait:true → utilise vid/<id>-apercu.mp4 (survol) et vid/<id>-extrait.mp4 (page projet)
+   cat : "film" | "long" | "reels"   ·   img : dossier img/   ·   plans : plans étalonnés */
+const P = [
+  { id:"changer-de-souffle", date:"2026-08", titre:"Changer de souffle", client:"Jordan bde", cat:"film", lieu:"Dinard, Paris, Périgueux", duree:"34:53", annee:"2026",
+    cover:"souffle-nb", extrait:true, lien:"https://youtu.be/qyv8XJES4gk",
+    role:"Réalisation, cadrage, montage, étalonnage, sound design",
+    texte:"Deux mois pour courir le marathon de Paris. Un documentaire de 35 minutes, monté de juin à août 2026 : plus de 200 heures de montage pour raconter une préparation, et tout ce qu'elle change.",
+    plans:["souffle-plage","souffle-n10","souffle-n9","souffle-n1","souffle-course","souffle-n8","souffle-nb","souffle-n2","souffle-n3","souffle-n4","souffle-depart","souffle-n5","souffle-n6","souffle-visiere","souffle-mains","souffle-dossard"],
+    livrables:["Documentaire, 35 min","Reel Instagram"],
+    credits:[["Réalisation","Mikael Coursin"],["Image","Mikael Coursin"],["Montage","Mikael Coursin"],["Étalonnage","Mikael Coursin"],["Sound design","Mikael Coursin"],["Avec","Jordan bde"]] },
+  { id:"sahara", date:"2026-10", titre:"Sebeiba", client:"Merrin Bellal", cat:"long", lieu:"Djanet, Algérie", duree:"29:45", annee:"2026",
+    cover:"sahara-drone", extrait:true, lien:"https://youtu.be/_RnJqsb47zs",
+    role:"Montage, étalonnage de l'intro",
+    texte:"La Sebeiba, fête touarègue de Djanet, dans le Sahara algérien. Épisode final de la série de Merrin Bellal en Algérie. J'ai monté tout l'épisode et étalonné l'introduction : la poussière, les sabres, la lumière du désert.",
+    plans:[],
+    livrables:["Épisode YouTube, 30 min"],
+    credits:[["Montage","Mikael Coursin"],["Étalonnage de l'intro","Mikael Coursin"],["Réalisation","Merrin Bellal"]] },
+  { id:"muscu", date:"2025-06", titre:"Réapprendre à s'entraîner", client:"Jordan bde & Brutus", cat:"long", lieu:"Aix-en-Provence", duree:"36:34", annee:"2025",
+    cover:"rs-01", extrait:true, lien:"https://www.youtube.com/watch?v=faFxIa2SMh0", role:"Tournage, montage, étalonnage",
+    texte:"Une séance chez Brutus le robuste, à Aix-en-Provence. Tournée en juin 2025 dans la lumière du matin : la salle ouverte sur l'extérieur, la poussière, les barres qui plient.",
+    plans:["rs-12","rs-02","rs-06","rs-01","rs-04","rs-05","rs-08","rs-09","rs-07","rs-03","rs-11"],
+    livrables:["Épisode YouTube, 36 min"],
+    credits:[["Tournage","Mikael Coursin"],["Montage","Mikael Coursin"],["Étalonnage","Mikael Coursin"],["Avec","Jordan bde, Brutus le robuste"]] },
+  { id:"dubai", date:"2025-12", titre:"Je perds 3000€ à Dubaï", client:"Majin Paolo", cat:"long", lieu:"Dubaï", duree:"32:02", annee:"2025",
+    cover:"dubai", extrait:true, lien:"https://youtu.be/PnMXeDrC6Kw", role:"Montage",
+    texte:"Le séjour de Paolo à Dubaï, raconté en vlog. J'ai pris en charge tout le montage.",
+    plans:[],
+    livrables:["Vlog YouTube, 32 min"],
+    credits:[["Montage","Mikael Coursin"],["Avec","Majin Paolo"]] },
+  { id:"vivre", date:"2025-08", titre:"Vivre", client:"avec Jordan bde", cat:"long", lieu:"Aix-en-Provence", duree:"45:42", annee:"2025",
+    cover:"vivre-10", extrait:true, lien:"https://youtu.be/YuPTCGFM6Ls", role:"Réalisation, tournage, montage, étalonnage, sound design",
+    texte:"Un film né après une période difficile. L'été à Aix-en-Provence avec Jordan, et l'envie de filmer le moment où l'on se sent vivant à nouveau. Un projet qui fait partie de mon univers visuel.",
+    plans:["vivre-10","vivre-02","vivre-05","vivre-06","vivre-11","vivre-07","vivre-01","vivre-08","vivre-04","vivre-03","vivre-12","vivre-09"],
+    livrables:["Film personnel, 45 min"],
+    credits:[["Réalisation","Mikael Coursin"],["Image","Mikael Coursin"],["Montage","Mikael Coursin"],["Étalonnage","Mikael Coursin"],["Sound design","Mikael Coursin"],["Avec","Jordan bde"]] },
+  { id:"creer-des-films", date:"2024-11", titre:"Je veux juste créer des films", client:"Ma chaîne YouTube", cat:"long", lieu:"", duree:"25:05", annee:"2024",
+    cover:"muscu-curl", extrait:true, lien:"https://youtu.be/He6oRwcFDGY", role:"Réalisation, tournage, montage, étalonnage, sound design",
+    texte:"Mon premier film réalisé seul, de A à Z. Imparfait, long à construire, et celui qui m'a le plus appris : c'est en le faisant que j'ai su que je voulais vivre de la vidéo. Toute ma direction artistique est née ici.",
+    plans:["muscu-curl"],
+    livrables:["Film YouTube, 25 min"],
+    credits:[["Réalisation","Mikael Coursin"],["Image","Mikael Coursin"],["Montage","Mikael Coursin"],["Étalonnage","Mikael Coursin"],["Sound design","Mikael Coursin"]] },
+  { id:"gta-life-miami", date:"2025-09", titre:"GTA Life (Miami)", client:"Majin Paolo", cat:"long", lieu:"Miami", duree:"35:27", annee:"2025",
+    cover:"usa", extrait:true, lien:"https://youtu.be/Hgw36izRVrk", role:"Montage",
+    texte:"Les vacances de Paolo à Miami, racontées en vlog façon GTA. J'ai pris en charge tout le montage.",
+    plans:[],
+    livrables:["Vlog YouTube, 35 min"],
+    credits:[["Montage","Mikael Coursin"],["Avec","Majin Paolo"]] },
+];
+/* tri : du plus récent au plus ancien ; les projets sans date vont à la fin */
+P.sort((a, b) => (b.date || b.annee || "").localeCompare(a.date || a.annee || ""));
+const CATS = { all:"tout", film:"film", long:"format long", reels:"reels" };
+const NAME = { film:"Film", long:"Format long", reels:"Reels" };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img = (n, alt, lz = true) => !n ? `<div class="noimg mono">${esc(alt)}</div>` : `<img src="img/${esc(n)}.jpg" alt="${esc(alt)}"${lz ? ' loading="lazy"' : ""}>`;
+const $ = id => document.getElementById(id);
+
+const cap = p => `<div class="cap">
+  <h2>${esc(p.titre)} <i>❘</i> <i>${esc(p.client)}</i></h2>
+  <span class="mono">${esc(p.lieu)}</span>
+  <span class="mono two"><span>${esc(NAME[p.cat])}</span><span>${esc(p.duree)}</span></span>
+  <span class="mono r">${esc(p.annee)}</span></div>`;
+
+/* Accueil */
+const cardHTML = p => `<a class="card${p.cat === "reels" ? " v" : ""}" href="#p-${esc(p.id)}">
+  <div class="im">${img(p.cover, p.titre)}${p.extrait ? `<video muted loop playsinline preload="metadata" src="vid/${esc(p.id)}-apercu.mp4"></video>` : ""}<i></i><i></i><i></i><i></i><b class="mono">[voir]</b></div>
+  <div class="meta mono"><span>${esc(p.titre)}<br><span class="dim">${esc(p.duree || p.client)}</span></span><span>${esc(p.lieu)}</span><span>${esc(p.annee)}</span></div></a>`;
+$("panels").innerHTML = `<div class="grid">${P.filter(p => p.une !== false).map(cardHTML).join("")}</div>`;
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .3 });
+
+
+requestAnimationFrame(() => $("hero").classList.add("in"));
+document.querySelector('a[href="#selection"]').onclick = e => { e.preventDefault(); $("selection").scrollIntoView({ behavior: "smooth" }); };
+
+/* Aperçus vidéo : au survol, l'extrait se lance sans le son. Le son ne sort que sur la page du projet. */
+const playV = v => { v.muted = true; v.play().then(() => v.classList.add("on")).catch(() => {}); };
+document.addEventListener("pointerover", e => {
+  const c = e.target.closest(".card"); const v = c && c.querySelector("video");
+  if (v && e.pointerType === "mouse" && !c.contains(e.relatedTarget)) playV(v);
+});
+document.addEventListener("pointerout", e => {
+  const c = e.target.closest(".card"); const v = c && c.querySelector("video");
+  if (v && !c.contains(e.relatedTarget)) { v.pause(); v.classList.remove("on"); }
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest(".snd"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const d = $("dvid"); if (!d) return;
+  d.muted = !d.muted; document.body.classList.toggle("sound", !d.muted); d.play().catch(() => {});
+}, true);
+const stopAll = () => {
+  document.querySelectorAll("video").forEach(v => { v.pause(); v.muted = true; v.classList.remove("on"); });
+  document.body.classList.remove("sound");
+};
+
+/* Projets */
+let filt = "all", mode = "grid";
+try { filt = localStorage.getItem("mc-filt") || "all"; mode = localStorage.getItem("mc-mode") || "grid"; } catch (e) {}
+const drawFilters = () => {
+  $("filters").innerHTML = Object.entries(CATS).map(([k, v]) =>
+    `<button data-f="${k}" aria-pressed="${k === filt}">${v}</button>`).join("");
+};
+const drawWorks = () => {
+  const L = P.filter(p => filt === "all" || p.cat === filt);
+  $("count").textContent = `[${L.length}]`;
+  $("m-grid").setAttribute("aria-pressed", mode === "grid");
+  $("m-list").setAttribute("aria-pressed", mode === "list");
+  if (!L.length) { $("works").innerHTML = `<p class="empty mono dim">Les reels arrivent bientôt.</p>`; return; }
+  $("works").innerHTML = mode === "grid"
+    ? `<div class="grid${filt === "reels" ? " reels" : ""}">${L.map(cardHTML).join("")}</div>`
+    : `<div class="list">${L.map(p => `<a class="row" href="#p-${esc(p.id)}">
+        <span class="t">${esc(p.titre)}</span><span class="mono dim hide">${esc(p.client)}</span><span class="mono hide">${esc(NAME[p.cat])}</span><span class="mono" style="text-align:right">${esc(p.annee)}</span></a>`).join("")}</div>`;
+};
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filt = b.dataset.f; try { localStorage.setItem("mc-filt", filt); } catch (er) {}
+  drawFilters(); drawWorks();
+});
+$("m-grid").onclick = () => { mode = "grid"; try { localStorage.setItem("mc-mode", mode); } catch (e) {} drawWorks(); };
+$("m-list").onclick = () => { mode = "list"; try { localStorage.setItem("mc-mode", mode); } catch (e) {} drawWorks(); };
+
+/* Détail : plein écran, plans en fondu, crédits et galerie en surimpression */
+let slide = null;
+const drawProject = p => {
+  const i = P.indexOf(p), pv = P[(i - 1 + P.length) % P.length], nx = P[(i + 1) % P.length];
+  const plans = p.plans.length ? p.plans : [p.cover];
+  const cred = (p.credits || []).map(([k, v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join("");
+  $("projet").innerHTML = `<div class="dhero">
+    ${plans.map((n, k) => `<figure class="${k ? "" : "on"}">${img(n, p.titre + ", plan " + (k + 1), false)}</figure>`).join("")}
+    ${p.extrait ? `<video id="dvid" autoplay muted loop playsinline src="vid/${esc(p.id)}-extrait.mp4"></video>` : ""}
+    <a class="br mono home" href="#projets">← tous les projets</a>
+    ${cap(p)}
+    <div class="dbar mono">
+      <a class="br" href="#p-${esc(pv.id)}">précédent</a>
+      <div style="text-align:center;display:grid;justify-items:center;gap:10px">${p.extrait ? `<button class="snd" style="position:static" aria-label="Activer ou couper le son des extraits"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>` : ""}<div><button class="br" data-o="credits">crédits</button>${p.plans.length ? `&nbsp;&nbsp;<button class="br" data-o="plans">plans étalonnés</button>` : ""}</div>
+        <div class="dots" style="justify-content:center">${plans.map((_, k) => `<span class="${k ? "" : "on"}"></span>`).join("")}</div></div>
+      <div class="r"><a class="br" href="${esc(p.lien)}">voir le film</a><a class="br" href="#p-${esc(nx.id)}">suivant</a></div>
+    </div>
+    <div class="over" id="o-credits"><div class="in mono">
+      <button class="br up" data-o="">← retour au projet</button>
+      <div class="top"><h2>À propos</h2><p>${esc(p.texte)}</p></div>
+      <div class="ccols">
+        <div><h3 class="dim">livrables</h3><ul>${(p.livrables || [NAME[p.cat]]).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div><h3 class="dim">avec</h3><ul><li>${esc(p.client)}</li>${p.annee ? `<li>${esc(p.annee)}</li>` : ""}</ul></div>
+        <div><h3 class="dim">crédits</h3><div class="cred">${cred}</div></div>
+      </div>
+      <button class="back" data-o="">retour au projet</button>
+    </div></div>
+    <div class="over" id="o-plans"><div class="in mono">
+      <button class="br up" data-o="">← retour au projet</button>
+      <div class="top"><h2>Plans étalonnés</h2><p>Étalonnage sur DaVinci Resolve. Clique sur un plan pour l'ouvrir en plein écran, puis passe de l'un à l'autre avec les flèches.</p></div>
+      <div class="pgal">${plans.map((n, k) => `<figure><button data-s="${k}" aria-label="Afficher le plan ${k + 1}">${img(n, p.titre + ", plan " + (k + 1), false)}</button></figure>`).join("")}</div>
+      <button class="back" data-o="">retour au projet</button>
+    </div></div>
+    <div class="lb mono" id="lb">
+      <figure><img id="lbimg" alt=""></figure>
+      <button class="br up" id="lbb">← retour aux plans</button>
+      <button class="nav p" id="lbp" aria-label="Plan précédent"><span>[←]</span></button>
+      <button class="nav n" id="lbn" aria-label="Plan suivant"><span>[→]</span></button>
+      <div class="bar"><span id="lbc"></span><button class="br" id="lbx">fermer</button></div>
+    </div>
+  </div>`;
+  const figs = [...$("projet").querySelectorAll(".dhero > figure")], dots = [...$("projet").querySelectorAll(".dots span")];
+  let k = 0;
+  const show = n => { k = (n + figs.length) % figs.length; figs.forEach((f, j) => f.classList.toggle("on", j === k)); dots.forEach((d, j) => d.classList.toggle("on", j === k)); };
+  clearInterval(slide);
+  const dv = $("dvid");
+  if (dv) { dv.addEventListener("playing", () => dv.classList.add("on")); dv.muted = false; dv.play().then(() => document.body.classList.add("sound")).catch(() => { dv.muted = true; dv.play().catch(() => {}); }); $("projet").querySelector(".dots").style.display = "none"; }
+  else if (figs.length > 1) slide = setInterval(() => show(k + 1), 4500);
+  const syncOv = () => { const h = $("projet").querySelector(".dhero"); if (h) h.classList.toggle("ov", !!$("projet").querySelector(".over.on,.lb.on")); };
+  window.syncOv = syncOv;
+  let li = 0;
+  const setLb = n => { li = (n + plans.length) % plans.length; $("lbimg").src = "img/" + plans[li] + ".jpg"; $("lbimg").alt = p.titre + ", plan " + (li + 1); $("lbc").textContent = String(li + 1).padStart(2, "0") + " / " + String(plans.length).padStart(2, "0"); };
+  const openLb = n => { setLb(n); $("lb").classList.add("on"); };
+  window.lbKey = e => {
+    if (!$("lb") || !$("lb").classList.contains("on")) return false;
+    if (e.key === "ArrowRight") setLb(li + 1); else if (e.key === "ArrowLeft") setLb(li - 1); else if (e.key === "Escape") $("lb").classList.remove("on");
+    return true;
+  };
+  $("lbp").onclick = e => { e.stopPropagation(); setLb(li - 1); };
+  $("lbn").onclick = e => { e.stopPropagation(); setLb(li + 1); };
+  $("lbx").onclick = $("lbb").onclick = e => { e.stopPropagation(); $("lb").classList.remove("on"); };
+  let tx = null;
+  $("lb").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  $("lb").addEventListener("touchend", e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) setLb(li + (d < 0 ? 1 : -1)); tx = null; });
+  $("projet").onclick = e => {
+    const o = e.target.closest("[data-o]"), s2 = e.target.closest("[data-s]");
+    if (o) { document.querySelectorAll(".over").forEach(x => x.classList.toggle("on", x.id === "o-" + o.dataset.o)); syncOv(); }
+    if (s2) openLb(+s2.dataset.s);
+  };
+};
+/* Plein écran : on remplit l'écran si le format est proche (16:9 sur 16:10), on garde le cadre cinéma sinon */
+const fitMedia = () => document.querySelectorAll('.dhero video, .dhero>figure img').forEach(el => {
+  const w = el.videoWidth || el.naturalWidth, h = el.videoHeight || el.naturalHeight; if (!w || !h) return;
+  const r = (w / h) / (innerWidth / innerHeight);
+  el.classList.toggle('fill', r > .8 && r < 1.25);
+});
+addEventListener('resize', fitMedia);
+document.addEventListener('loadedmetadata', fitMedia, true);
+document.addEventListener('load', e => { if (e.target.tagName === 'IMG') fitMedia(); }, true);
+
+addEventListener("keydown", e => { if (window.lbKey && window.lbKey(e)) return; if (e.key === "Escape") { document.querySelectorAll(".over").forEach(x => x.classList.remove("on")); window.syncOv && window.syncOv(); } });
+
+/* Routage par #ancre */
+const route = () => {
+  const h = location.hash.slice(1) || "accueil";
+  const p = h.startsWith("p-") && P.find(x => "p-" + x.id === h);
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
+  clearInterval(slide);
+  stopAll();
+  if (!p) $("projet").innerHTML = "";
+  document.body.classList.toggle("detail", !!p);
+  if (p) { drawProject(p); $("projet").classList.add("on"); }
+  else ($(h) || $("accueil")).classList.add("on");
+  if (h === "projets") { drawFilters(); drawWorks(); }
+  window.scrollTo({ top: 0, behavior: "instant" });
+};
+addEventListener("hashchange", route);
+$("totop").onclick = e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+route();
+
+addEventListener("scroll", () => document.body.classList.toggle("scr", scrollY > 40), { passive: true });
+
+/* Heure de Dinard */
+const tick = () => {
+  const t = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }).format(new Date());
+  $("clock").textContent = `Dinard ${t} (GMT+1)`;
+};
+tick(); setInterval(tick, 20000);
+}
+</script>
+</body>
+</html>
