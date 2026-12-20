@@ -432,7 +432,7 @@ document.querySelector('a[href="#selection"]').onclick = e => { e.preventDefault
 
 
 /* Bande de plans étalonnés (accueil) */
-const BEST = [["souffle-n10","changer-de-souffle"],["vivre-12","vivre"],["rs-04","muscu"],["souffle-nb","changer-de-souffle"],["vivre-02","vivre"],["souffle-n3","changer-de-souffle"],["rs-11","muscu"],["vivre-11","vivre"],["souffle-n9","changer-de-souffle"],["vivre-09","vivre"],["rs-05","muscu"],["souffle-visiere","changer-de-souffle"]];
+const BEST = [["souffle-plage","changer-de-souffle"],["souffle-n10","changer-de-souffle"],["vivre-12","vivre"],["rs-04","muscu"],["souffle-nb","changer-de-souffle"],["vivre-02","vivre"],["souffle-n3","changer-de-souffle"],["rs-11","muscu"],["vivre-11","vivre"],["souffle-n9","changer-de-souffle"],["vivre-09","vivre"],["rs-05","muscu"],["souffle-visiere","changer-de-souffle"]];
 const titreDe = id => (P.find(x => x.id === id) || {}).titre || "";
 const fig = ([n, id], k, dup) => `<figure${dup ? ' aria-hidden="true"' : ""}><button data-h="${k}"${dup ? ' tabindex="-1"' : ""} aria-label="Ouvrir le plan ${k + 1}, ${esc(titreDe(id))}"><img src="img/${n}.jpg" alt="${esc(titreDe(id))}, plan étalonné" loading="lazy"></button><figcaption>${esc(titreDe(id))}</figcaption></figure>`;
 $("reelrow").innerHTML = BEST.map((b, k) => fig(b, k, false)).join("") + BEST.map((b, k) => fig(b, k, true)).join("");
