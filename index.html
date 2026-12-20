@@ -24,6 +24,16 @@ a.br:hover,button.br:hover{color:var(--acc)}
 img{display:block;width:100%;height:100%;object-fit:cover}
 .view{display:none}.view.on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Fond commun à tout le site : la palette de la page Info (cacao, cuivre, nuit) et son grain */
+html{background:var(--night)}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 12% 0%,#5a412f 0%,rgba(90,65,47,0) 55%),radial-gradient(90% 70% at 100% 100%,#0b1a1f 0%,rgba(11,26,31,0) 60%),linear-gradient(180deg,var(--cocoa) 0%,#17130f 50%,var(--night) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sel>span:first-child{color:var(--acc)}
+.dhero video{opacity:1}
+.over{background:rgba(23,19,15,.4)!important}
+.card .im,.strip figure{background:rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -32,7 +42,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:18px var(--pad) 34px;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.35) 60%,rgba(0,0,0,0));pointer-events:none}
 header a,header button{pointer-events:auto}
 header{transition:background .3s}
-body.scr:not(.detail) header{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding-bottom:18px}
+body.scr:not(.detail) header{background:rgba(23,19,15,.6);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding-bottom:18px}
 header .logo{font-size:16px}
 header .mid{display:flex;gap:32px;justify-content:space-between;align-items:center}
 header .mid nav{display:flex;gap:28px}
@@ -184,7 +194,7 @@ header .mid nav{display:flex;gap:28px}
 
 <!-- PROJET DÉTAIL -->
 <style>
-.dhero{position:fixed;inset:0;overflow:hidden;background:#000}
+.dhero{position:fixed;inset:0;overflow:hidden;background:transparent}
 .dhero .media{position:absolute;inset:0;overflow:hidden}
 .dhero .media>figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease}
 .dhero .media>figure.on{opacity:1}
