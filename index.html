@@ -185,13 +185,13 @@ header .mid nav{display:flex;gap:28px}
 <!-- PROJET DÉTAIL -->
 <style>
 .dhero{position:fixed;inset:0;overflow:hidden;background:#000}
-.dhero>figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease}
-.dhero>figure.on{opacity:1}
-.dhero>figure img{object-fit:var(--fit,contain);transform:scale(1.02);transition:transform 7s linear}
-.dhero>figure.on img{transform:scale(1)}
-.dhero video{object-fit:var(--fit,contain)!important}
-.dhero .fill{--fit:cover}
-.dhero video.fill,.dhero>figure img.fill{object-fit:cover!important}
+.dhero .media{position:absolute;inset:0;overflow:hidden}
+.dhero .media>figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease}
+.dhero .media>figure.on{opacity:1}
+.dhero .media>figure img{object-fit:cover;transform:scale(1.02);transition:transform 7s linear}
+.dhero .media>figure.on img{transform:scale(1)}
+.dhero video{object-fit:cover!important}
+.dhero .media img{position:absolute;inset:0;width:100%;height:100%}
 .dhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 75%,rgba(0,0,0,.3));pointer-events:none}
 .dhero .cap{transition:opacity .5s}
 .dbar{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
@@ -203,13 +203,16 @@ header .mid nav{display:flex;gap:28px}
 .dhero.ov .cap,.dhero.ov .dbar,.dhero.ov>.snd{opacity:0;pointer-events:none}
 .dbar{transition:opacity .4s}
 @media(max-width:900px){
- .dhero{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:18px}
+ .dhero{display:flex;flex-direction:column;padding:100px 0 18px}
+ .dhero .media{position:relative;inset:auto;width:100%;aspect-ratio:var(--ar,16/9);margin:auto 0;flex:none}
+ .dhero::after{display:none}
  .dhero .cap{position:relative;z-index:2;left:auto;right:auto;top:auto!important;bottom:auto!important;transform:none!important;margin:0 var(--pad) 26px;grid-template-columns:1fr 1fr auto}
  .dbar{position:relative;left:auto;right:auto;bottom:auto;margin:0 var(--pad);grid-template-columns:auto 1fr;row-gap:16px}
  .dbar>div:nth-child(2){grid-column:1/-1;grid-row:1}
  .dbar a,.dbar button{white-space:nowrap}
 }
 @media(max-width:520px){.dhero .cap > span:first-of-type{grid-column:1/-1}}
+@media(max-width:900px) and (orientation:landscape){.dhero .media{position:absolute;inset:0;aspect-ratio:auto;margin:0}}
 .over .in{padding:150px var(--pad) 120px;min-height:100%;display:flex;flex-direction:column}
 .over .top{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:90px}
 .over h2{font-family:var(--sans);text-transform:none;margin:0;font-weight:500;font-size:clamp(36px,3.4vw,48px);line-height:1;letter-spacing:-.045em}
@@ -504,8 +507,9 @@ const drawProject = p => {
   const plans = p.plans.length ? p.plans : [p.cover];
   const cred = (p.credits || []).map(([k, v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join("");
   $("projet").innerHTML = `<div class="dhero">
-    ${plans.map((n, k) => `<figure class="${k ? "" : "on"}">${img(n, p.titre + ", plan " + (k + 1), false)}</figure>`).join("")}
-    ${p.extrait ? `<video id="dvid" autoplay muted loop playsinline src="vid/${esc(p.id)}-extrait.mp4"></video>` : ""}
+    <div class="media">${p.extrait
+      ? `<video id="dvid" autoplay muted loop playsinline${p.cover ? ` poster="img/${esc(p.cover)}.jpg"` : ""} src="vid/${esc(p.id)}-extrait.mp4"></video>`
+      : plans.map((n, k) => `<figure class="${k ? "" : "on"}">${img(n, p.titre + ", plan " + (k + 1), false)}</figure>`).join("")}</div>
     <a class="br mono home" href="#projets">← tous les projets</a>
     ${cap(p)}
     <div class="dbar mono">
@@ -538,7 +542,7 @@ const drawProject = p => {
       <div class="bar"><span id="lbc"></span><button class="br" id="lbx">fermer</button></div>
     </div>
   </div>`;
-  const figs = [...$("projet").querySelectorAll(".dhero > figure")], dots = [...$("projet").querySelectorAll(".dots span")];
+  const figs = [...$("projet").querySelectorAll(".dhero .media > figure")], dots = [...$("projet").querySelectorAll(".dots span")];
   let k = 0;
   const show = n => { k = (n + figs.length) % figs.length; figs.forEach((f, j) => f.classList.toggle("on", j === k)); dots.forEach((d, j) => d.classList.toggle("on", j === k)); };
   clearInterval(slide);
@@ -568,11 +572,12 @@ const drawProject = p => {
   };
 };
 /* Plein écran : on remplit l'écran si le format est proche (16:9 sur 16:10), on garde le cadre cinéma sinon */
-const fitMedia = () => document.querySelectorAll('.dhero video, .dhero>figure img').forEach(el => {
+const fitMedia = () => {
+  const el = document.querySelector('.dhero video') || document.querySelector('.dhero .media>figure img');
+  const box = document.querySelector('.dhero .media'); if (!el || !box) return;
   const w = el.videoWidth || el.naturalWidth, h = el.videoHeight || el.naturalHeight; if (!w || !h) return;
-  const r = (w / h) / (innerWidth / innerHeight);
-  el.classList.toggle('fill', r > .8 && r < 1.25);
-});
+  box.style.setProperty('--ar', w + ' / ' + h);
+};
 addEventListener('resize', fitMedia);
 document.addEventListener('loadedmetadata', fitMedia, true);
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') fitMedia(); }, true);
