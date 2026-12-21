@@ -483,7 +483,7 @@ const cap = p => `<div class="cap">
 
 /* Accueil */
 const cardHTML = p => `<a class="card${p.reels ? " rc" : ""}" href="#p-${esc(p.id)}">
-  <div class="im">${p.reels ? `<div class="trip">${p.reels.slice(0, 3).map(r => `<img src="img/reels/${esc(r.v)}.jpg" alt="" loading="lazy">`).join("")}</div>` : img(p.cover, p.titre)}${p.extrait ? `<video muted loop playsinline preload="metadata" src="vid/${esc(p.id)}-apercu.mp4"></video>` : ""}<i></i><i></i><i></i><i></i><b class="mono">[voir]</b></div>
+  <div class="im">${p.reels ? `<div class="trip">${p.reels.slice(0, 3).map(r => `<img src="img/reels/${esc(r.v)}.jpg" alt="" loading="lazy">`).join("")}</div>` : img(p.cover, p.titre)}${p.extrait ? `<video muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" src="vid/${esc(p.id)}-apercu.mp4"></video>` : ""}<i></i><i></i><i></i><i></i><b class="mono">[voir]</b></div>
   <div class="meta mono"><span>${esc(p.titre)}<br><span class="dim">${esc(p.duree || p.client)}</span></span><span>${esc(p.lieu)}</span><span>${esc(p.annee)}</span></div></a>`;
 $("panels").innerHTML = `<div class="grid">${P.filter(p => p.une !== false).map(cardHTML).join("")}</div>`;
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .3 });
@@ -568,7 +568,7 @@ const drawProject = p => {
   const cred = (p.credits || []).map(([k, v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join("");
   $("projet").innerHTML = `<div class="dhero">
     <div class="media">${p.extrait
-      ? `<video id="dvid" autoplay muted loop playsinline${p.cover ? ` poster="img/${esc(p.cover)}.jpg"` : ""} src="vid/${esc(p.id)}-extrait.mp4"></video>`
+      ? `<video id="dvid" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback${p.cover ? ` poster="img/${esc(p.cover)}.jpg"` : ""} src="vid/${esc(p.id)}-extrait.mp4"></video>`
       : plans.map((n, k) => `<figure class="${k ? "" : "on"}">${img(n, p.titre + ", plan " + (k + 1), false)}</figure>`).join("")}</div>
     <a class="br mono home" href="#projets">← tous les projets</a>
     ${cap(p)}
@@ -640,7 +640,7 @@ const drawClient = p => {
     <div class="rhead"><h1>${esc(p.titre)}</h1><span class="mono dim">${esc(p.client)} · ${esc(p.duree)} · ${esc(p.annee)}</span><p class="mono">${esc(p.texte)}</p></div>
     <div class="rgrid">${p.reels.map((r, k) => `<figure class="rv"><div class="rbox" data-r="${k}">
       <img src="img/reels/${esc(r.v)}.jpg" alt="${esc(p.titre)}, reel ${k + 1}" loading="lazy">
-      <video playsinline loop muted preload="none" src="vid/reels/${esc(r.v)}.mp4"></video>
+      <video playsinline disablepictureinpicture disableremoteplayback loop muted preload="none" src="vid/reels/${esc(r.v)}.mp4"></video>
       <span class="pill mono">${esc(r.t)}</span><span class="rsnd mono" aria-hidden="true">son</span></div></figure>`).join("")}</div>
     <div class="rcred mono"><div><h3>crédits</h3><div class="cred">${cred}</div></div>
       ${p.insta ? `<div><h3>sur instagram</h3><a class="br" href="${esc(p.insta)}" target="_blank" rel="noopener">voir le compte</a></div>` : ""}</div>
@@ -672,6 +672,9 @@ document.addEventListener('load', e => { if (e.target.tagName === 'IMG') fitMedi
 
 addEventListener("keydown", e => { if (window.lbKey && window.lbKey(e)) return; if (e.key === "Escape") { document.querySelectorAll(".over").forEach(x => x.classList.remove("on")); window.syncOv && window.syncOv(); } });
 
+/* Pas d'image dans l'image : la vidéo reste toujours dans la page */
+new MutationObserver(() => document.querySelectorAll("video:not([data-nopip])").forEach(v => { v.disablePictureInPicture = true; v.setAttribute("autopictureinpicture", "false"); v.dataset.nopip = 1; })).observe(document.body, { childList: true, subtree: true });
+document.addEventListener("enterpictureinpicture", () => document.exitPictureInPicture && document.exitPictureInPicture().catch(() => {}), true);
 /* Routage par #ancre */
 const route = () => {
   const h = location.hash.slice(1) || "accueil";
