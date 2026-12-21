@@ -40,6 +40,32 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .cols h3,.ccols h3,.shead>span:first-child{color:var(--acc)!important}
 .over{background:rgba(23,19,15,.4)!important}
 .card .im,.strip figure{background:rgba(0,0,0,.25)}
+
+/* Formats courts : une autre DA, plus "réseaux", coins arrondis */
+.card.rc .im{border-radius:22px}
+.card.rc .im i{display:none}
+.rpage{padding-top:110px;padding-bottom:90px;min-height:100vh}
+.rpage .home{display:inline-block;margin-bottom:46px}
+.rhead{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;align-items:end;margin-bottom:56px}
+.rhead h1{grid-column:1/-1;margin:0;font-weight:500;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.05em}
+.rhead p{margin:0;max-width:52ch;justify-self:end}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;max-width:1080px}
+.rv{margin:0}
+.rbox{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;cursor:pointer;background:rgba(0,0,0,.3);box-shadow:0 24px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);transform:translateZ(0);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.rbox:hover{transform:translateY(-4px)}
+.rbox img,.rbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rbox video{opacity:0;transition:opacity .4s}
+.rbox.on video{opacity:1}
+.pill{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:999px;font-size:11px;background:rgba(20,16,13,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12)}
+.rsnd{position:absolute;right:12px;bottom:12px;padding:7px 12px;border-radius:999px;font-size:11px;background:rgba(20,16,13,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);opacity:0;transition:opacity .3s}
+.rbox:hover .rsnd{opacity:.85}
+.rbox.snd .rsnd{opacity:1;color:var(--acc)}
+.rbox.snd .rsnd::before{content:"♪ "}
+.rcred{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin:70px 0 50px;padding-top:24px;border-top:1px solid var(--line);max-width:1080px}
+.rcred h3{all:unset;display:block;margin-bottom:18px;color:var(--acc)}
+.rcred .cred{display:grid;grid-template-columns:auto 1fr;gap:6px 26px}
+.rbar{display:flex;justify-content:space-between;max-width:1080px}
+@media(max-width:700px){.rhead{grid-template-columns:1fr}.rhead p{justify-self:start}.rgrid{grid-template-columns:1fr 1fr;gap:12px}.rbox{border-radius:20px}.rpage{padding-top:90px}}
 </style>
 </head>
 <body>
@@ -431,6 +457,11 @@ const P = [
     plans:[],
     livrables:["Vlog YouTube, 35 min"],
     credits:[["Montage","Mikael Coursin"],["Avec","Majin Paolo"]] },
+  { id:"team-tennis", date:"2026-09", titre:"Team Tennis Physio", client:"Rémy, kiné du sport", cat:"reels", lieu:"Instagram", duree:"3 reels", annee:"2026", une:false,
+    cover:"reels/tennis-03", insta:"https://www.instagram.com/teamtennisphysio/",
+    texte:"Rémy est kinésithérapeute, spécialisé dans le tennis. Je monte ses reels Instagram : storytelling, rythme, sous-titres et sound design, pour garder l'attention jusqu'à la dernière seconde.",
+    reels:[{ v:"tennis-01", t:"Del Potro" },{ v:"tennis-02", t:"Storytelling" },{ v:"tennis-03", t:"Le coude" }],
+    credits:[["Montage","Mikael Coursin"],["Sous-titres","Mikael Coursin"],["Sound design","Mikael Coursin"],["Client","Team Tennis Physio"]] },
 ];
 /* tri : du plus récent au plus ancien ; les projets sans date vont à la fin */
 P.sort((a, b) => (b.date || b.annee || "").localeCompare(a.date || a.annee || ""));
@@ -447,8 +478,8 @@ const cap = p => `<div class="cap">
   <span class="mono r">${esc(p.annee)}</span></div>`;
 
 /* Accueil */
-const cardHTML = p => `<a class="card${p.cat === "reels" ? " v" : ""}" href="#p-${esc(p.id)}">
-  <div class="im">${img(p.cover, p.titre)}${p.extrait ? `<video muted loop playsinline preload="metadata" src="vid/${esc(p.id)}-apercu.mp4"></video>` : ""}<i></i><i></i><i></i><i></i><b class="mono">[voir]</b></div>
+const cardHTML = p => `<a class="card${p.reels ? " rc" : ""}" href="#p-${esc(p.id)}">
+  <div class="im">${img(p.cover, p.titre)}${p.extrait ? `<video muted loop playsinline preload="metadata" src="vid/${esc(p.id)}-apercu.mp4"></video>` : p.reels ? `<video muted loop playsinline preload="none" src="vid/reels/${esc(p.reels[0].v)}.mp4"></video>` : ""}<i></i><i></i><i></i><i></i><b class="mono">[voir]</b></div>
   <div class="meta mono"><span>${esc(p.titre)}<br><span class="dim">${esc(p.duree || p.client)}</span></span><span>${esc(p.lieu)}</span><span>${esc(p.annee)}</span></div></a>`;
 $("panels").innerHTML = `<div class="grid">${P.filter(p => p.une !== false).map(cardHTML).join("")}</div>`;
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .3 });
@@ -512,7 +543,7 @@ const drawWorks = () => {
   $("m-list").setAttribute("aria-pressed", mode === "list");
   if (!L.length) { $("works").innerHTML = `<p class="empty mono dim">Les reels arrivent bientôt.</p>`; return; }
   $("works").innerHTML = mode === "grid"
-    ? `<div class="grid${filt === "reels" ? " reels" : ""}">${L.map(cardHTML).join("")}</div>`
+    ? `<div class="grid">${L.map(cardHTML).join("")}</div>`
     : `<div class="list">${L.map(p => `<a class="row" href="#p-${esc(p.id)}">
         <span class="t">${esc(p.titre)}</span><span class="mono dim hide">${esc(p.client)}</span><span class="mono hide">${esc(NAME[p.cat])}</span><span class="mono" style="text-align:right">${esc(p.annee)}</span></a>`).join("")}</div>`;
 };
@@ -527,6 +558,7 @@ $("m-list").onclick = () => { mode = "list"; try { localStorage.setItem("mc-mode
 /* Détail : plein écran, plans en fondu, crédits et galerie en surimpression */
 let slide = null;
 const drawProject = p => {
+  if (p.reels) return drawClient(p);
   const i = P.indexOf(p), pv = P[(i - 1 + P.length) % P.length], nx = P[(i + 1) % P.length];
   const plans = p.plans.length ? p.plans : [p.cover];
   const cred = (p.credits || []).map(([k, v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join("");
@@ -594,6 +626,34 @@ const drawProject = p => {
     if (o) { document.querySelectorAll(".over").forEach(x => x.classList.toggle("on", x.id === "o-" + o.dataset.o)); syncOv(); }
     if (s2) openLb(+s2.dataset.s);
   };
+};
+/* Page client formats courts : reels verticaux aux coins arrondis */
+const drawClient = p => {
+  const R = P.filter(x => x.reels), i = R.indexOf(p), pv = R[(i - 1 + R.length) % R.length], nx = R[(i + 1) % R.length];
+  const cred = (p.credits || []).map(([k, v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join("");
+  $("projet").innerHTML = `<div class="rpage wrap">
+    <a class="br mono home" href="#projets">← tous les projets</a>
+    <div class="rhead"><h1>${esc(p.titre)}</h1><span class="mono dim">${esc(p.client)} · ${esc(p.duree)} · ${esc(p.annee)}</span><p class="mono">${esc(p.texte)}</p></div>
+    <div class="rgrid">${p.reels.map((r, k) => `<figure class="rv"><div class="rbox" data-r="${k}">
+      <img src="img/reels/${esc(r.v)}.jpg" alt="${esc(p.titre)}, reel ${k + 1}" loading="lazy">
+      <video playsinline loop muted preload="none" src="vid/reels/${esc(r.v)}.mp4"></video>
+      <span class="pill mono">${esc(r.t)}</span><span class="rsnd mono" aria-hidden="true">son</span></div></figure>`).join("")}</div>
+    <div class="rcred mono"><div><h3>crédits</h3><div class="cred">${cred}</div></div>
+      ${p.insta ? `<div><h3>sur instagram</h3><a class="br" href="${esc(p.insta)}" target="_blank" rel="noopener">voir le compte</a></div>` : ""}</div>
+    ${R.length > 1 ? `<div class="rbar mono"><a class="br" href="#p-${esc(pv.id)}">précédent</a><a class="br" href="#p-${esc(nx.id)}">suivant</a></div>` : ""}
+  </div>`;
+  const boxes = [...$("projet").querySelectorAll(".rbox")];
+  const vid = b => b.querySelector("video");
+  const stopOthers = keep => boxes.forEach(b => { if (b !== keep) { const v = vid(b); v.pause(); v.muted = true; b.classList.remove("on", "snd"); } });
+  boxes.forEach(b => {
+    const v = vid(b);
+    b.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse" || b.classList.contains("snd")) return; stopOthers(b); v.muted = true; v.play().then(() => b.classList.add("on")).catch(() => {}); });
+    b.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse" || b.classList.contains("snd")) return; v.pause(); b.classList.remove("on"); });
+    b.addEventListener("click", () => {
+      if (b.classList.contains("snd")) { v.pause(); v.muted = true; b.classList.remove("snd", "on"); return; }
+      stopOthers(b); v.muted = false; v.play().then(() => b.classList.add("on", "snd")).catch(() => { v.muted = true; v.play(); b.classList.add("on"); });
+    });
+  });
 };
 /* Plein écran : on remplit l'écran si le format est proche (16:9 sur 16:10), on garde le cadre cinéma sinon */
 const fitMedia = () => {
