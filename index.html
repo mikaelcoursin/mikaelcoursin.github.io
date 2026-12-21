@@ -545,7 +545,7 @@ const drawFilters = () => {
     `<button data-f="${k}" aria-pressed="${k === filt}">${v}</button>`).join("");
 };
 const drawWorks = () => {
-  const L = P.filter(p => filt === "all" || p.cat === filt);
+  const L = P.filter(p => filt === "all" ? p.cat !== "reels" : p.cat === filt); /* « tout » = films et formats longs ; les reels ont leur filtre */
   $("count").textContent = `[${L.length}]`;
   $("m-grid").setAttribute("aria-pressed", mode === "grid");
   $("m-list").setAttribute("aria-pressed", mode === "list");
