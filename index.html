@@ -32,6 +32,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .sel>span:first-child{color:var(--acc)}
 .dhero video{opacity:1}
+.steps.p4{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:46px}
+.pbig{color:#f6ede3;font-size:clamp(28px,3vw,44px);line-height:1.08;letter-spacing:-.04em;max-width:22ch;margin:0 0 120px}
+@media(max-width:600px){.steps.p4{grid-template-columns:1fr}.steps.p4 div{padding-left:0!important;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}}
+@media(min-width:601px) and (max-width:900px){.steps.p4{grid-template-columns:1fr 1fr}.steps.p4 div:nth-child(odd){padding-left:0}}
 /* Titres de catégorie en cuivre, le contenu reste ivoire */
 .cols h3,.ccols h3,.shead>span:first-child{color:var(--acc)!important}
 .over{background:rgba(23,19,15,.4)!important}
@@ -313,6 +317,14 @@ body:has(#info.on) footer{position:relative;z-index:1;background:transparent;bor
         <p>Disponible pour des collaborations courtes ou longues, en France et ailleurs.</p>
       </div>
     </div>
+    <div class="shead mono"><span>mon parcours</span><span class="dim">d'où je viens</span></div>
+    <div class="steps p4 mono">
+      <div><h4>Une caméra</h4><p>J'ai toujours été fan de cinéma. Un jour, j'ai croisé quelqu'un qui filmait. Curieux, je me suis acheté un vieux Canon et j'ai commencé à tourner.</p></div>
+      <div><h4>YouTube</h4><p>De 2022 à 2024, je documente mes entraînements de musculation avec mes potes. Vidéo après vidéo, je veux une plus belle image et je passe au Sony A7 IV.</p></div>
+      <div><h4>Villeneuve</h4><p>Denis Villeneuve est mon réalisateur préféré. Ses films m'ont donné l'envie de raconter des histoires fortes, et ils ont façonné mon style.</p></div>
+      <div><h4>Changer de souffle</h4><p>Un été entier à réaliser le film de Jordan. Réalisation, montage, étalonnage, sound design et mixage&nbsp;: cinq métiers sur un projet, celui qui m'a le plus appris.</p></div>
+    </div>
+    <p class="big pbig">Aujourd'hui, je crée des images qui font ressentir quelque chose, avec une direction artistique qui m'appartient.</p>
     <div class="shead mono"><span>ma méthode</span><span class="dim">de l'idée à l'export</span></div>
     <div class="steps mono">
       <div><h4>Cadrage</h4><p>On échange sur ton projet, tes rushs et ton public. Je définis l'angle et la direction artistique avant de toucher à la timeline.</p></div>
