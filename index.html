@@ -60,6 +60,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .rbox img,.rbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rbox video{opacity:0;transition:opacity .4s}
 .rbox.on video{opacity:1}
+/* Couche transparente au-dessus des vidéos : Firefox n'affiche plus son bouton « image dans l'image » */
+.shield{position:absolute;inset:0;z-index:1;display:block}
+.pill,.rsnd{z-index:2}
 .pill{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:999px;font-size:11px;background:rgba(20,16,13,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12)}
 .rsnd{position:absolute;right:12px;bottom:12px;padding:7px 12px;border-radius:999px;font-size:11px;background:rgba(20,16,13,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);opacity:0;transition:opacity .3s}
 .rbox:hover .rsnd{opacity:.85}
@@ -569,7 +572,7 @@ const drawProject = p => {
   $("projet").innerHTML = `<div class="dhero">
     <div class="media">${p.extrait
       ? `<video id="dvid" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback${p.cover ? ` poster="img/${esc(p.cover)}.jpg"` : ""} src="vid/${esc(p.id)}-extrait.mp4"></video>`
-      : plans.map((n, k) => `<figure class="${k ? "" : "on"}">${img(n, p.titre + ", plan " + (k + 1), false)}</figure>`).join("")}</div>
+      : plans.map((n, k) => `<figure class="${k ? "" : "on"}">${img(n, p.titre + ", plan " + (k + 1), false)}</figure>`).join("")}<i class="shield"></i></div>
     <a class="br mono home" href="#projets">← tous les projets</a>
     ${cap(p)}
     <div class="dbar mono">
@@ -641,7 +644,7 @@ const drawClient = p => {
     <div class="rgrid">${p.reels.map((r, k) => `<figure class="rv"><div class="rbox" data-r="${k}">
       <img src="img/reels/${esc(r.v)}.jpg?v=2" alt="${esc(p.titre)}, reel ${k + 1}" loading="lazy">
       <video playsinline disablepictureinpicture disableremoteplayback loop muted preload="none" src="vid/reels/${esc(r.v)}.mp4"></video>
-      <span class="pill mono">${esc(r.t)}</span><span class="rsnd mono" aria-hidden="true">son</span></div></figure>`).join("")}</div>
+      <i class="shield"></i><span class="pill mono">${esc(r.t)}</span><span class="rsnd mono" aria-hidden="true">son</span></div></figure>`).join("")}</div>
     <div class="rcred mono"><div><h3>crédits</h3><div class="cred">${cred}</div></div>
       ${p.insta ? `<div><h3>sur instagram</h3><a class="br" href="${esc(p.insta)}" target="_blank" rel="noopener">voir le compte</a></div>` : ""}</div>
     ${R.length > 1 ? `<div class="rbar mono"><a class="br" href="#p-${esc(pv.id)}">précédent</a><a class="br" href="#p-${esc(nx.id)}">suivant</a></div>` : ""}
