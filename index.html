@@ -648,7 +648,7 @@ const drawClient = p => {
     <a class="br mono home" href="#projets">← tous les projets</a>
     <div class="rhead"><h1>${esc(p.titre)}</h1><span class="mono dim">${esc(p.client)} · ${esc(p.duree)} · ${esc(p.annee)}</span><p class="mono">${esc(p.texte)}</p></div>
     <div class="rgrid">${p.reels.map((r, k) => `<figure class="rv"><div class="rbox" data-r="${k}">
-      <img src="img/reels/${esc(r.v)}.jpg?v=4" alt="${esc(p.titre)}, reel ${k + 1}" loading="lazy">
+      <img src="img/reels/${esc(r.v)}.jpg?v=5" alt="${esc(p.titre)}, reel ${k + 1}" loading="lazy">
       <video playsinline disablepictureinpicture disableremoteplayback loop muted preload="none" src="vid/reels/${esc(r.v)}.mp4"></video>
       <i class="shield"></i><span class="pill mono">${esc(r.t)}</span><span class="rsnd mono" aria-hidden="true">son</span></div></figure>`).join("")}</div>
     <div class="rcred mono"><div><h3>crédits</h3><div class="cred">${cred}</div></div>
